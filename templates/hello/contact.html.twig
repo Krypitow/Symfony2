@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contactez-nous{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+    <div 
+        id="contact-card"
+        class="w-full max-w-lg bg-white rounded-2xl shadow-xl p-8 opacity-0 translate-y-10 transition-all duration-700 ease-out"
+    >
+        <h1 class="text-3xl font-semibold text-center text-gray-800 mb-6">
+            Contactez-nous
+        </h1>
+
+        {# Messages flash #}
+        {% for message in app.flashes('success') %}
+            <div class="mb-4 rounded-lg bg-green-100 border border-green-300 text-green-800 p-3 text-center animate-pulse">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {# Formulaire de contact #}
+        {{ form_start(contact_form, {'attr': {'class': 'space-y-5'}}) }}
+            {% for field in contact_form %}
+                <div>
+                    {{ form_label(field, null, {'label_attr': {'class': 'block text-gray-700 font-medium mb-1'}}) }}
+                    {{ form_widget(field, {'attr': {
+                        'class': 'w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 outline-none transition duration-300'
+                    }}) }}
+                    {# {{ form_errors(field) }} #}
+                </div>
+            {% endfor %}
+
+            {# <button 
+                type="submit" 
+                class="w-full bg-indigo-600 text-white font-semibold py-2.5 rounded-lg hover:bg-indigo-700 transform hover:scale-[1.02] transition-all duration-300"
+            >
+                Envoyer
+            </button> #}
+        {{ form_end(contact_form) }}
+    </div>
+</div>
+
+{# Animation JS d’apparition #}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const card = document.getElementById('contact-card');
+    setTimeout(() => {
+        card.classList.remove('opacity-0', 'translate-y-10');
+        card.classList.add('opacity-100', 'translate-y-0');
+    }, 150);
+});
+</script>
+{% endblock %}

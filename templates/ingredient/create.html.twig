@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create ingredient
+{% endblock %}
+
+{% block body %}
+	<div class="max-w-md mx-auto mt-10 bg-white shadow-lg rounded-2xl p-8">
+		<h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Créer un ingrédient</h1>
+
+		{{ form_start(create_form, {'attr': {'class': 'space-y-5'}}) }}
+
+		<div>
+			{{ form_label(create_form.Nom, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+			{{ form_widget(create_form.Nom, {'attr': {'class': 'w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+			{{ form_errors(create_form.Nom) }}
+		</div>
+
+		<div>
+			{{ form_label(create_form.Prix, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+			{{ form_widget(create_form.Prix, {'attr': {'class': 'w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+			{{ form_errors(create_form.Prix) }}
+		</div>
+
+		<div class="pt-4">
+			{{ form_widget(create_form.save, {'attr': {'class': 'w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors cursor-pointer'}}) }}
+		</div>
+
+		{{ form_end(create_form) }}
+	</div>
+{% endblock %}
+{% block javascripts %}
+	 <script>
+			document.querySelectorAll("input[type=number]").forEach(input => {
+		input.addEventListener("input", () => {
+			if (input.value < 0) {
+				alert("🚨 Carton rouge ! Le prix ne peut pas être négatif.");
+				input.value = 0;
+			}
+		});
+	});
+	
+		</script>
+{% endblock %}

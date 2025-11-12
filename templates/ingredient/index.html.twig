@@ -1,0 +1,227 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des ingrédients
+{% endblock %}
+
+{% block body %}
+	{# Flash messages #}
+	{% for message in app.flashes('success') %}
+		<div class="flash-message w-1/2 mx-auto mt-4 p-4 text-lime-700 bg-lime-300 rounded-lg shadow-lg">
+			{{ message }}
+		</div>
+	{% endfor %}
+
+	<table class="w-1/2 mx-auto mt-4 border-collapse overflow-hidden rounded-xl shadow-xl">
+		<thead class="bg-emerald-600 text-white">
+			<tr>
+				<th class="p-2 pl-6">ID</th>
+				<th class="p-2 pl-6">Nom</th>
+				<th class="p-2 pl-6">Prix</th>
+				<th class="p-2 pl-6">Date de création</th>
+
+				{# CORRECTION 1 : En-têtes pour les actions Admin #}
+				{% if is_granted('ROLE_ADMIN') %}
+					<th class=" p-2 pl-6">Modifier</th>
+					<th class=" p-2 pl-6">Supprimer</th>
+				{% endif %}
+
+				<th class=" p-2 pl-6 text-right">
+					{% if app.user %}
+						{# --- L'UTILISATEUR EST CONNECTÉ --- #}
+
+
+						{# CORRECTION 2 : Le bouton "Créé" n'est visible que si on est au moins ROLE_USER #}
+						{% if is_granted('ROLE_USER') %}
+							<a href="{{ path('ingredient.create_and_store_v3')}}" class="bg-emerald-500 hover:bg-emerald-700 transition-colors text-neutral-50 ml-4 p-2 rounded-lg shadow-md">
+								+ Créé
+							</a>
+						{% endif %}
+
+						{# 3. On affiche le bouton "Se déconnecter" #}
+						<a href="{{ path('app_logout') }}" class="bg-red-500 hover:bg-red-700 transition-colors text-neutral-50 ml-4 p-2 rounded-lg shadow-md">
+							Se déconnecter
+						</a>
+
+					{% else %}
+						{# --- L'UTILISATEUR N'EST PAS CONNECTÉ --- #}
+						<a href="{{ path('app_login') }}" class="bg-blue-500 hover:bg-blue-700 transition-colors text-neutral-50 ml-4 p-2 rounded-lg shadow-md">
+							Se connecter
+						</a>
+						<a href="{{ path('app_register') }}" class="bg-gray-500 hover:bg-gray-700 transition-colors text-neutral-50 ml-4 p-2 rounded-lg shadow-md">
+							S'inscrire
+						</a>
+					{% endif %}
+						{# 1. On affiche son email (mis en premier, c'est plus logique) #}
+							<span class="text-neutral-50 align-middle mr-3"> {{ app.user.email }}
+						</span>
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for ingredient in ingredients %}
+				<tr class="ingredient-row">
+					<td class="text-center px-1 py-2 pl-4 border-t">{{ ingredient.id }}</td>
+					<td class="text-center px-1 py-2 pl-4 border-t">{{ ingredient.nom }}</td>
+					<td class="text-center px-1 py-2 pl-4 border-t">{{ ingredient.prix }}
+						€</td>
+					<td class="text-center px-1 py-2 pl-4 border-t">{{ ingredient.createdAt|date('d/m/Y H:i') }}</td>
+
+					{# CORRECTION 3 : Cellules d'action pour Admin (doit correspondre à l'en-tête) #}
+					{% if is_granted('ROLE_ADMIN') %}
+						<td class="text-center px-1 py-2 border-t">
+							<a href="{{ path('ingredient.edit', {id: ingredient.id}) }}" class="btn-funky text-blue-600 hover:underline">
+								Modifier
+							</a>
+						</td>
+						<td class="text-center px-2 py-2 border-t">
+							<a href="{{ path('ingredient.delete', {id: ingredient.id}) }}" class="delete-btn btn-funky bg-red-600 text-slate-50 ml-4 p-2 rounded-lg ">
+								Supprimer
+							</a>
+						</td>
+					{% endif %}
+
+					{# Cellule vide pour s'aligner avec la dernière colonne <th> des boutons #}
+					<td class="text-center px-2 py-2 border-t"></td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+{% endblock %}
+
+{% block stylesheets %}
+	<style>
+		/* Animation cartoon des lignes */
+		@keyframes bounceIn {
+			0% {
+				transform: scale(0.3) translateY(-100px);
+				opacity: 0;
+			}
+			50% {
+				transform: scale(1.2) translateY(20px);
+				opacity: 1;
+			}
+			70% {
+				transform: scale(0.9) translateY(-10px);
+			}
+			100% {
+				transform: scale(1) translateY(0);
+			}
+		}
+
+		.flash-message {
+			opacity: 1;
+		}
+
+		.ingredient-row {
+			animation: bounceIn 0.8s ease forwards;
+		}
+
+		/* Animation hover débile */
+		@keyframes wiggle {
+			0,
+			100% {
+				transform: rotate(0deg);
+			}
+			25% {
+				transform: rotate(3deg);
+			}
+			75% {
+				transform: rotate(-3deg);
+			}
+		}
+		.btn-funky:hover {
+			animation: wiggle 0.3s infinite;
+		}
+
+		/* Suppression cartoon */
+		@keyframes collapseOut {
+			0% {
+				transform: scale(1) rotate(0);
+				opacity: 1;
+			}
+			50% {
+				transform: scale(0.6, 0.2) rotate(10deg);
+			}
+			100% {
+				transform: scale(0) rotate(-90deg);
+				opacity: 0;
+				height: 0;
+			}
+		}
+		.row-gone {
+			animation: collapseOut 0.7s forwards ease-in;
+		}
+
+		/* Flash messages rigolos */
+		@keyframes flashIn {
+			0% {
+				transform: translateX(-150%) rotate(-15deg);
+				opacity: 0;
+			}
+			70% {
+				transform: translateX(10px) rotate(5deg);
+				opacity: 1;
+			}
+			100% {
+				transform: translateX(0) rotate(0deg);
+			}
+		}
+		@keyframes flashOut {
+			to {
+				transform: translateX(150%) rotate(45deg);
+				opacity: 0;
+			}
+		}
+		.flash-message {
+			animation: flashIn 0.7s ease forwards;
+		}
+		.flash-out {
+			animation: flashOut 0.7s ease forwards;
+		}
+	</style>
+{% endblock %}
+
+{% block javascripts %}
+	 <script>
+		document.addEventListener("DOMContentLoaded", () => {
+		    // Création de la barre de recherche stylée
+		    const wrapper = document.createElement("div");
+		    wrapper.className = "relative w-1/2 mx-auto my-6";
+		
+		    const searchInput = document.createElement("input");
+		    searchInput.type = "text";
+		    searchInput.placeholder = "Rechercher un ingrédient...";
+		    searchInput.className = `
+		        w-full pl-12 pr-4 py-3 rounded-full shadow-md border border-gray-300 
+		        focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500
+		        transition-all duration-300 text-gray-700 placeholder-gray-400
+		    `;
+		
+		    const icon = document.createElement("span");
+		    icon.className = "absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-lg";
+		
+		    wrapper.appendChild(searchInput);
+		    wrapper.appendChild(icon);
+		
+		    const table = document.querySelector("table");
+		    table.parentNode.insertBefore(wrapper, table);
+		
+		    // Filtrage en live
+		    searchInput.addEventListener("input", e => {
+		        const query = e.target.value.toLowerCase();
+		        table.querySelectorAll("tbody tr").forEach(row => {
+		            const text = row.innerText.toLowerCase();
+		            row.style.display = text.includes(query) ? "" : "none";
+		        });
+		    });
+		
+		    // Hover glow UX
+		    searchInput.addEventListener("mouseenter", () => {
+		        searchInput.classList.add("ring-2", "ring-emerald-400");
+		    });
+		    searchInput.addEventListener("mouseleave", () => {
+		        searchInput.classList.remove("ring-2", "ring-emerald-400");
+		    });
+		});
+		</script>
+{% endblock %}

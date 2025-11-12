@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+{% block title %}Hello LuckyController!{% endblock %}
+
+{% block body %}
+
+    <div class="bg-slate-100 shadow-xl py-10 flex flex-row justify-center items-center">
+        <p class="text-xl underline">
+        Tirage au sort 
+        </p>
+
+
+
+            {% for value in number %}
+        <p class="text-xl ml-4 p-4 rounded shadow-xl    "
+            style="background-color: {% if value is defined and value % 2 == 0 %}oklch(75% 0.183 55.934){% else %}oklch(62.3% 0.214 259.815){% endif %};"
+            >
+                {{value}}
+        </p>
+            {% endfor %}
+
+
+
+{% endblock %}

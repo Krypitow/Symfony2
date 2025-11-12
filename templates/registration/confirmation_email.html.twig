@@ -1,0 +1,16 @@
+
+	<h1>Confirmez votre e-mail !</h1>
+
+	<p>
+		Veuillez confirmer votre adresse e-mail en cliquant sur le lien suivant :
+		<br><br>
+		<a href="{{ signedUrl|raw }}">Confirmer mon e-mail</a>.
+	</p>
+	<p>
+		Ce lien expirera dans
+		{{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle') }}.
+	</p>
+	<p>
+		À bientôt !
+	</p>
+

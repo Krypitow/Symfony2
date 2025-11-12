@@ -1,0 +1,8 @@
+<h3>Nouveau message de contact reçu</h3>
+
+<p><strong>De :</strong> {{ nom_expediteur }} ({{ email_expediteur }})</p>
+<p><strong>Sujet :</strong> {{ sujet_message }}</p>
+<hr>
+<p><strong>Message :</strong></p>
+{# nl2br préserve les sauts de ligne du message original #}
+<p>{{ contenu_message|nl2br }}</p>
